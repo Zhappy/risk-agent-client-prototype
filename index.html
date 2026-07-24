@@ -269,6 +269,35 @@ tr:hover { background: #fafafa; }
   background: var(--card); border: 1px solid var(--border); width: 440px;
   max-width: 90%; max-height: 90vh; overflow-y: auto;
 }
+.modal-wide { width: 620px; }
+.modal-extra-wide { width: 900px; }
+.form-section { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border-light); }
+.form-section:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+.form-section-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
+.form-label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--text-muted); }
+.form-label input, .form-label select { width: 100%; color: var(--text); }
+.checkbox-line { display: block; margin: 9px 0; cursor: pointer; }
+.channel-row { display: flex; align-items: center; gap: 10px; min-height: 32px; }
+.channel-row label { min-width: 88px; }
+.muted { color: var(--text-muted); font-size: 12px; }
+.log-summary { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); margin-bottom: 16px; }
+.log-summary div { padding: 12px 16px; border-right: 1px solid var(--border); }
+.log-summary div:last-child { border-right: none; }
+.log-summary span { display: block; color: var(--text-muted); font-size: 12px; margin-bottom: 5px; }
+.log-summary strong { font-size: 20px; font-weight: 600; }
+.log-filter-bar { display: flex; align-items: end; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.log-filter-bar label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--text-muted); }
+.log-table-wrap { max-height: 300px; overflow: auto; border: 1px solid var(--border-light); }
+.log-table-wrap th, .log-table-wrap td { white-space: nowrap; }
+.log-note { margin-top: 12px; color: var(--text-muted); font-size: 12px; line-height: 1.6; }
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .channel-row { align-items: flex-start; flex-wrap: wrap; }
+  .log-summary { grid-template-columns: 1fr; }
+  .log-summary div { border-right: none; border-bottom: 1px solid var(--border); }
+  .log-summary div:last-child { border-bottom: none; }
+}
 .modal-header {
   padding: 16px 20px; border-bottom: 1px solid var(--border);
   display: flex; justify-content: space-between; align-items: center; font-weight: 600;
@@ -312,8 +341,7 @@ tr:hover { background: #fafafa; }
 /* 子页面容器 */
 .agent-subpage {
   display: flex;
-  height: 100%;
-  min-height: 0;
+  height: 100vh;
   background: var(--card);
 }
 
@@ -444,7 +472,6 @@ tr:hover { background: #fafafa; }
   overflow: hidden;
 }
 
-/* 会话列表头部 */
 .session-list-header {
   padding: 12px;
   border-bottom: 1px solid var(--border);
@@ -452,29 +479,6 @@ tr:hover { background: #fafafa; }
   flex-direction: column;
   gap: 8px;
   flex-shrink: 0;
-  background: #fafafa;
-}
-
-/* 新建会话按钮 */
-.new-session-btn {
-  width: 100%;
-  padding: 8px 12px;
-  border: 1px solid var(--primary);
-  background: var(--primary);
-  color: #fff;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  transition: background .15s, border-color .15s;
-}
-.new-session-btn:hover {
-  background: #4096ff;
-  border-color: #4096ff;
 }
 
 .session-search input {
@@ -488,7 +492,6 @@ tr:hover { background: #fafafa; }
   flex: 1;
   overflow-y: auto;
   min-height: 0;
-  position: relative;
 }
 
 .session-item {
@@ -555,18 +558,6 @@ tr:hover { background: #fafafa; }
   overflow: hidden;
   background: var(--card);
   min-height: 0;
-  position: relative;
-}
-
-/* 默认状态（DeepSeek风格） */
-.chat-default-state {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px;
-  background: var(--card);
-  overflow-y: auto;
 }
 
 /* 聊天消息区 */
@@ -585,10 +576,6 @@ tr:hover { background: #fafafa; }
   flex-shrink: 0;
   background: var(--card);
   border-top: 1px solid var(--border-light);
-  padding: 12px 16px;
-  position: relative;
-  z-index: 10;
-  box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
 }
 
 /* 微信风格消息气泡 */
@@ -685,10 +672,9 @@ tr:hover { background: #fafafa; }
 .chat-quick-actions {
   display: flex;
   gap: 8px;
-  padding: 8px 16px 12px;
+  padding: 8px 16px 0;
   border-top: 1px solid var(--border-light);
   flex-wrap: wrap;
-  background: var(--card);
 }
 
 /* 输入区 */
@@ -699,8 +685,6 @@ tr:hover { background: #fafafa; }
   gap: 12px;
   align-items: flex-end;
   background: var(--card);
-  position: relative;
-  z-index: 11;
 }
 .chat-input-area textarea {
   flex: 1;
@@ -812,13 +796,18 @@ tr:hover { background: #fafafa; }
 
 /* ===== 浮动工具栏 ===== */
 .floating-toolbar {
-  position: absolute;
-  right: 24px;
+  position: fixed;
+  right: 4px;
   top: 72px;
   display: flex;
   flex-direction: column;
   gap: 12px;
   z-index: 100;
+}
+
+/* 会话窗口 - 浮动工具栏定位上下文 */
+.agent-subpage {
+  position: relative;
 }
 
 .floating-toolbar-item {
@@ -916,7 +905,6 @@ tr:hover { background: #fafafa; }
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  min-height: 0;
 }
 
 /* ===== 默认输入框样式 ===== */
@@ -927,8 +915,6 @@ tr:hover { background: #fafafa; }
   justify-content: center;
   padding: 40px;
   background: var(--card);
-  overflow-y: auto;
-  min-height: 0;
 }
 
 .default-state-content {
@@ -1022,9 +1008,8 @@ tr:hover { background: #fafafa; }
   background: var(--card);
   border-top: 1px solid var(--border-light);
   padding: 12px 16px;
-  position: relative;
-  z-index: 10;
-  box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+  display: block !important;
+  visibility: visible !important;
 }
 
 /* ===== 日期筛选 ===== */
@@ -1083,7 +1068,7 @@ tr:hover { background: #fafafa; }
     <!-- 左侧边栏：会话列表 -->
     <div class="agent-session-list" id="agent-session-list">
       <div class="session-list-header">
-        <button class="new-session-btn" onclick="createNewSession()">+ 新建会话</button>
+        <button class="btn btn-sm btn-primary" onclick="createNewSession()">+ 新建会话</button>
         <div class="session-search">
           <input type="search" id="session-search-input" placeholder="搜索会话..." oninput="searchSessions(this.value)">
         </div>
@@ -1107,7 +1092,7 @@ tr:hover { background: #fafafa; }
             <div class="agent-dropdown" id="agent-dropdown">
               <div class="agent-dropdown-item active" data-agent="sentiment" onclick="switchAgent('sentiment')">
                 <span class="agent-dropdown-name">舆情分析Agent</span>
-                <span class="agent-dropdown-status online">在线</span>
+                <span class="agent-ropdown-status online">在线</span>
               </div>
               <div class="agent-dropdown-item" data-agent="risk" onclick="switchAgent('risk')">
                 <span class="agent-dropdown-name">风险评估Agent</span>
@@ -1151,21 +1136,21 @@ tr:hover { background: #fafafa; }
             </div>
           </div>
         </div>
-        
+
         <!-- 会话状态：聊天消息 + 底部固定输入框 -->
-        <div class="chat-session-state" id="chat-session-state" style="display:none;flex-direction:column;flex:1;overflow:hidden;min-height:0;">
+        <div class="chat-session-state" id="chat-session-state" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
           <div class="chat-messages" id="chat-messages" style="flex:1;overflow-y:auto;min-height:0;">
             <!-- 消息由JS动态生成 -->
           </div>
           <!-- 底部固定区域（不随聊天滚动） -->
-          <div class="chat-bottom-fixed" id="chat-bottom-fixed" style="position:relative;z-index:10;box-shadow:0 -2px 8px rgba(0,0,0,0.06);flex-shrink:0;">
+          <div class="chat-bottom-fixed" id="chat-bottom-fixed">
             <div class="chat-quick-actions" id="chat-quick-actions">
               <button class="btn btn-sm" onclick="quickQuery('查看今日舆情概览')">查看今日舆情概览</button>
               <button class="btn btn-sm" onclick="quickQuery('最近一周负面趋势')">最近一周负面趋势</button>
               <button class="btn btn-sm" onclick="quickQuery('生成周报')">生成周报</button>
               <button class="btn btn-sm" onclick="quickQuery('对比竞品舆情')">对比竞品舆情</button>
             </div>
-            <div class="chat-input-area" style="position:relative;z-index:11;">
+            <div class="chat-input-area">
               <textarea id="chat-input" placeholder="输入自然语言查询，如：王者荣耀最近3天电报群舆情..."></textarea>
               <button class="btn btn-primary" onclick="sendMessage()">发送</button>
             </div>
@@ -1174,12 +1159,13 @@ tr:hover { background: #fafafa; }
       </div>
     </div>
 
+
     <!-- 右侧浮动工具栏 -->
     <div class="floating-toolbar" id="floating-toolbar">
-      <div class="floating-toolbar-item" onclick="showToast('通知与告警设置', 'info')">
+      <div class="floating-toolbar-item" onclick="showModal('modal-notification-alert-settings')">
         <div class="floating-tooltip">通知与告警设置</div>
       </div>
-      <div class="floating-toolbar-item" onclick="showToast('积分消耗日志', 'info')">
+      <div class="floating-toolbar-item" onclick="showModal('modal-credit-consumption-log')">
         <div class="floating-tooltip">积分消耗日志</div>
       </div>
       <div class="floating-toolbar-item" onclick="showToast('正在导出会话...', 'info')">
@@ -1295,6 +1281,46 @@ tr:hover { background: #fafafa; }
 </body>
 </html>
 
+  <!-- 当前产品积分消耗日志弹窗 -->
+<div class="modal-overlay" id="modal-credit-consumption-log">
+  <div class="modal modal-extra-wide">
+    <div class="modal-header">
+      <span>积分消耗日志 · 王者荣耀</span>
+      <button class="modal-close" onclick="hideModal('modal-credit-consumption-log')">&times;</button>
+    </div>
+    <div class="modal-body modal-log-body">
+      <div class="log-summary">
+        <div><span>王者荣耀可用积分</span><strong>1,250</strong></div>
+        <div><span>王者荣耀近 7 天消耗</span><strong>380</strong></div>
+        <div><span>王者荣耀本月累计消耗</span><strong>1,860</strong></div>
+      </div>
+      <div class="log-filter-bar">
+        <label>时间范围 <select><option>最近 7 天</option><option>最近 30 天</option><option>本月</option></select></label>
+        <label>计费项 <select><option>全部计费项</option><option>智能分析</option><option>报告生成</option><option>数据查询</option></select></label>
+        <span class="muted">仅展示当前产品「王者荣耀」的计费消耗记录</span>
+        <button class="btn" onclick="showToast('已按条件筛选日志','info')">筛选</button>
+        <button class="btn btn-link" onclick="showToast('积分日志已导出','success')">导出</button>
+      </div>
+      <div class="log-table-wrap">
+        <table>
+          <thead><tr><th>时间</th><th>计费项</th><th>任务 / 查询摘要</th><th>消耗积分</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td>2026-07-24 14:08</td><td>智能分析</td><td>最近 3 天 Telegram 舆情分析</td><td>10</td><td><span class="tag tag-success">已完成</span></td></tr>
+            <tr><td>2026-07-24 11:36</td><td>报告生成</td><td>生成本周舆情周报</td><td>50</td><td><span class="tag tag-success">已完成</span></td></tr>
+            <tr><td>2026-07-23 10:14</td><td>智能分析</td><td>外挂讨论话题明细分析</td><td>20</td><td><span class="tag tag-success">已完成</span></td></tr>
+            <tr><td>2026-07-22 15:42</td><td>数据查询</td><td>竞品负面声量对比</td><td>20</td><td><span class="tag tag-warning">已中断</span></td></tr>
+            <tr><td>2026-07-21 17:05</td><td>报告生成</td><td>输出外挂机器人风险专题报告</td><td>50</td><td><span class="tag tag-success">已完成</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="log-note">说明：日志仅记录当前产品产生的实际计费消耗；任务中断、退款或赠送积分等变动以最终账单为准。</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="hideModal('modal-credit-consumption-log')">关闭</button>
+    </div>
+  </div>
+</div>
+
   <!-- 删除会话确认弹窗 -->
 <div class="modal-overlay" id="modal-delete-confirm">
   <div class="modal">
@@ -1308,6 +1334,43 @@ tr:hover { background: #fafafa; }
     <div class="modal-footer">
       <button class="btn" onclick="hideModal('modal-delete-confirm')">取消</button>
       <button class="btn btn-danger" onclick="confirmDelete()">确认删除</button>
+    </div>
+  </div>
+</div>
+
+  <!-- 积分告警设置弹窗 -->
+<div class="modal-overlay" id="modal-notification-alert-settings">
+  <div class="modal modal-wide">
+    <div class="modal-header">
+      <span>积分告警设置</span>
+      <button class="modal-close" onclick="hideModal('modal-notification-alert-settings')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-section">
+        <div class="form-section-title">积分余额告警</div>
+        <div class="form-grid">
+          <label class="form-label">余额告警阈值
+            <input type="number" value="500" min="0" step="50">
+          </label>
+          <label class="form-label">告警频率
+            <select><option>首次触发后每日提醒一次</option><option>每次余额变动均提醒</option><option>仅首次触发提醒</option></select>
+          </label>
+        </div>
+        <label class="checkbox-line"><input type="checkbox" checked> 启用积分余额告警</label>
+        <p class="muted">当当前产品的可用积分余额低于告警阈值时，系统发送短信提醒。</p>
+      </div>
+      <div class="form-section">
+        <div class="form-section-title">短信通知</div>
+        <div class="channel-row"><label><input type="checkbox" checked> 启用短信通知</label><span class="muted">仅用于积分余额告警</span></div>
+        <label class="form-label" style="max-width:280px">接收手机号
+          <input type="text" value="138****8899" placeholder="请输入接收手机号">
+        </label>
+        <p class="muted" style="margin-top:10px">当前版本仅支持短信通知。</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="hideModal('modal-notification-alert-settings')">取消</button>
+      <button class="btn btn-primary" onclick="saveNotificationAlertSettings()">保存设置</button>
     </div>
   </div>
 </div>
@@ -1646,16 +1709,16 @@ function formatSessionTime(timeStr) {
   const sessionDate = new Date(timeStr);
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const sessionDay = new Date(sessionDate.getFullYear(), sessionDate.getMonth(), sessionDate.getDate());
-  
+
   // 计算天数差
   const diffTime = today - sessionDay;
   const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-  
+
   // 获取小时和分钟
   const hours = sessionDate.getHours().toString().padStart(2, '0');
   const minutes = sessionDate.getMinutes().toString().padStart(2, '0');
   const timePart = hours + ':' + minutes;
-  
+
   if (diffDays === 0) {
     // 今天
     return timePart;
@@ -1681,7 +1744,7 @@ function renderChatMessages() {
   if (!chatArea) return;
 
   let messagesHtml = '';
-  
+
   // 添加更多模拟对话
   const messages = [
     { type: 'agent', text: '您好！我是智能风控Agent，可以帮助您分析舆情、评估风险、生成报告等。请问有什么可以帮您的？', time: '10:30' },
@@ -1696,7 +1759,7 @@ function renderChatMessages() {
       '</div>' +
       '<strong>风险评级：</strong><span class="tag tag-danger">High</span><br>' +
       '<strong>建议：</strong>建议技术分析员介入逆向分析<br><br>' +
-      '<button class="btn btn-sm" onclick="showToast(\'开始下载报告...\',\'info\')">下载详细报告</button>', 
+      '<button class="btn btn-sm" onclick="showToast(\'开始下载报告...\',\'info\')">下载详细报告</button>',
       time: '10:33', credits: 10 },
     { type: 'user', text: '分析一下外挂讨论的具体内容', time: '10:35', credits: 10 },
     { type: 'agent', text: '根据分析，外挂讨论主要集中在以下几个方面：<br><br>' +
@@ -1713,7 +1776,7 @@ function renderChatMessages() {
       '<strong>3. 用户反馈：</strong><br>' +
       '• 投诉量：1,200条<br>' +
       '• 举报量：890条<br>' +
-      '• 建议加强打击：67%', 
+      '• 建议加强打击：67%',
       time: '10:36', credits: 10 },
     { type: 'user', text: '生成一份详细的舆情分析报告', time: '10:38', credits: 10 },
     { type: 'agent', text: '正在生成详细报告...<br><br>' +
@@ -1723,7 +1786,7 @@ function renderChatMessages() {
       '• 数据总量：2,300条<br>' +
       '• 负面占比：62%<br>' +
       '• 风险等级：High<br><br>' +
-      '<button class="btn btn-sm" onclick="showToast(\'报告已生成，开始下载...\',\'success\')">下载完整报告</button>', 
+      '<button class="btn btn-sm" onclick="showToast(\'报告已生成，开始下载...\',\'success\')">下载完整报告</button>',
       time: '10:40', credits: 10 },
     { type: 'user', text: '对比下竞品游戏的舆情情况', time: '10:42', credits: 10 },
     { type: 'agent', text: '竞品舆情对比分析：<br><br>' +
@@ -1733,12 +1796,12 @@ function renderChatMessages() {
       '<tr><td style="padding:8px;border:1px solid #e0e0e0">英雄联盟</td><td style="padding:8px;border:1px solid #e0e0e0">1,800</td><td style="padding:8px;border:1px solid #e0e0e0">45%</td><td style="padding:8px;border:1px solid #e0e0e0"><span class="tag tag-warning">Medium</span></td></tr>' +
       '<tr><td style="padding:8px;border:1px solid #e0e0e0">和平精英</td><td style="padding:8px;border:1px solid #e0e0e0">1,500</td><td style="padding:8px;border:1px solid #e0e0e0">38%</td><td style="padding:8px;border:1px solid #e0e0e0"><span class="tag tag-warning">Medium</span></td></tr>' +
       '</table>' +
-      '<strong>结论：</strong>王者荣耀舆情风险最高，建议优先处理', 
+      '<strong>结论：</strong>王者荣耀舆情风险最高，建议优先处理',
       time: '10:44', credits: 10 },
     { type: 'user', text: '好的，谢谢', time: '10:45', credits: 10 },
     { type: 'agent', text: '不客气！如果您还有其他问题，随时可以问我。建议定期关注舆情变化，及时采取应对措施。', time: '10:46', credits: 10 },
   ];
-  
+
   messages.forEach(msg => {
     if (msg.type === 'agent') {
       messagesHtml += '<div class="chat-msg agent">' +
@@ -1775,7 +1838,7 @@ function selectSession(sessionId) {
 
   // 切换到会话状态
   showSessionState();
-  
+
   // 重新渲染聊天内容（模拟切换会话）
   renderChatMessages();
   showToast('已切换到会话', 'info');
@@ -1809,7 +1872,7 @@ function handleDefaultInput(event) {
 function startNewChat() {
   const input = document.getElementById('default-chat-input');
   if (!input || !input.value.trim()) return;
-  
+
   // 创建新会话
   const newId = 's' + (mockSessions.length + 1);
   const newSession = {
@@ -1819,22 +1882,25 @@ function startNewChat() {
     msgCount: 1
   };
   mockSessions.unshift(newSession);
-  
+
   // 清空输入框
   input.value = '';
-  
+
   // 切换到会话状态
   showSessionState();
-  
+
   // 重新渲染会话列表和聊天内容
   renderSessionList();
   renderChatMessages();
-  
+
   showToast('新建会话成功', 'success');
 }
 
 // 新建会话（从左侧按钮）
 function createNewSession() {
+  // 切换到默认状态
+  showDefaultState();
+
   // 创建新会话
   const newId = 's' + (mockSessions.length + 1);
   const newSession = {
@@ -1845,13 +1911,7 @@ function createNewSession() {
   };
   mockSessions.unshift(newSession);
   renderSessionList();
-  
-  // 切换到会话详情状态（显示底部输入框）
-  showSessionState();
-  // 清空之前的消息，显示空会话
-  const chatArea = document.getElementById('chat-messages');
-  if (chatArea) chatArea.innerHTML = '';
-  
+
   showToast('新建会话成功', 'success');
 }
 
@@ -1905,6 +1965,12 @@ function saveSettings() {
   closeSettingsPanel();
 }
 
+// 保存通知与告警设置
+function saveNotificationAlertSettings() {
+  hideModal('modal-notification-alert-settings');
+  showToast('通知与告警设置已保存', 'success');
+}
+
 /* ===== 初始化 ===== */
 document.addEventListener('DOMContentLoaded', function() {
   // 点击遮罩关闭弹窗
@@ -1935,8 +2001,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // 初始化Agent助手页面（如果在子页面中）
   if (document.querySelector('.agent-subpage')) {
     renderSessionList();
-    // 默认显示DeepSeek风格默认状态（带输入框）
-    showDefaultState();
+    renderChatMessages();
   }
 });
 
